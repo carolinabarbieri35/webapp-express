@@ -59,6 +59,8 @@ export async function show(req, res) {
 export async function store(req, res) {
   const { name, description, price, images, isActive, categoryId } = req.body;
 
+  const image = req.file ? `uploads/${req.file.filename}` : null;
+
   // Validazione campi obbligatori
   if (!isStringValid(name) || !isStringValid(description)) {
     return sendError(res, 400, "Name and description data are required");
@@ -68,7 +70,7 @@ export async function store(req, res) {
   // Select * from category where id = categoryId
   const category = await prisma.category.findUnique({
     where: {
-      id: categoryId,
+      id: Number(categoryId),
     },
   });
   if (!category) {
@@ -81,8 +83,8 @@ export async function store(req, res) {
       description,
       price,
       images,
-      isActive,
-      categoryId,
+      isActive: isActive === "true",
+      categoryId: Number(category),
     },
   });
   res.status(201).json(newProduct);

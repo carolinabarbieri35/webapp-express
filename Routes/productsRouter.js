@@ -6,6 +6,7 @@ import {
   store,
   update,
 } from "../controllers/productsController.js";
+import upload from "../middlewares/upload.js";
 
 const router = express.Router();
 
@@ -25,10 +26,10 @@ router.get("/", index);
 router.get("/:id", show);
 
 // Store creazione di un nuovo prodotto
-router.post("/", store);
+router.post("/", upload.single("image"), store);
 
 // Update aggiornare una risorsa
-router.patch("/:id", update);
+router.patch("/:id", upload.single("image"), update);
 
 // Destroy
 router.delete("/:id", destroy);
