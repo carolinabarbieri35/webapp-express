@@ -84,7 +84,7 @@ export async function store(req, res) {
       price,
       images,
       isActive: isActive === "true",
-      categoryId: Number(category),
+      categoryId: Number(categoryId),
     },
   });
   res.status(201).json(newProduct);
@@ -102,6 +102,8 @@ export async function update(req, res) {
 
   const { name, description, price, images, isActive, categoryId } = req.body;
 
+  const image = req.file ? `uploads/${req.file.filename}` : undefined;
+
   // Validazione esistenza prodotte da modificare
   const product = await prisma.product.findUnique({
     where: {
@@ -116,7 +118,7 @@ export async function update(req, res) {
   if (categoryId !== undefined) {
     const category = await prisma.category.findUnique({
       where: {
-        id: categoryId,
+        id: Number(categoryId),
       },
     });
     if (!category) {
@@ -133,8 +135,8 @@ export async function update(req, res) {
       description,
       price,
       images,
-      isActive,
-      categoryId,
+      isActive: isActive ? isActive === "true" : undefined,
+      categoryId: categoryId ? Number(categoryId) : undefined,
     },
   });
   res.json(updatedProduct);
