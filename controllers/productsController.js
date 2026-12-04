@@ -22,6 +22,10 @@ export async function index(req, res) {
     where: {
       isActive: true,
     },
+    take: limit ? Number(limit) : undefined,
+    orderBy: {
+      id: "desc",
+    },
   });
 
   res.json(products);

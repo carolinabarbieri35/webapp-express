@@ -18,6 +18,7 @@ app.use(
 );
 
 // Middleware di Setup
+app.use(express.static("public"));
 app.use(express.json());
 
 // Routes

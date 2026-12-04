@@ -3,6 +3,7 @@ import prisma from "../libs/prismaClient.js";
 
 const router = express.Router();
 
+// index su category
 router.get("/", async (req, res) => {
   try {
     const category = await prisma.category.findMany();
